@@ -3,7 +3,7 @@ const path = require('path');
 const Datastore = require('nedb-promises');
 const dayjs = require('dayjs');
 
-const dataDir = path.join(__dirname, '..', 'data');
+const dataDir = process.env.VERCEL ? path.join('/tmp', 'bus-booking-data') : path.join(__dirname, '..', 'data');
 if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
 
 const db = {

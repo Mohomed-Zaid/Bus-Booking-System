@@ -402,4 +402,8 @@ async function start() {
   process.exit(1);
 }
 
-start();
+module.exports = app;
+
+if (require.main === module) {
+  start();
+}
