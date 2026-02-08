@@ -1,0 +1,7 @@
+{"tripId":"vc6GBKEz0fTB8cso","seatNumber":22,"bookingId":"QuJLFu5WkFmAttNU","key":"vc6GBKEz0fTB8cso:22","_id":"5ov3VRjGYpqJZxlm"}
+{"tripId":"vc6GBKEz0fTB8cso","seatNumber":18,"bookingId":"QuJLFu5WkFmAttNU","key":"vc6GBKEz0fTB8cso:18","_id":"gI7whygyecC2HpbA"}
+{"tripId":"vc6GBKEz0fTB8cso","seatNumber":30,"bookingId":"QuJLFu5WkFmAttNU","key":"vc6GBKEz0fTB8cso:30","_id":"ix8sYE2LSsW0R7Kf"}
+{"tripId":"vc6GBKEz0fTB8cso","seatNumber":31,"bookingId":"QuJLFu5WkFmAttNU","key":"vc6GBKEz0fTB8cso:31","_id":"m3hkMIScMSL0eXjd"}
+{"tripId":"vc6GBKEz0fTB8cso","seatNumber":26,"bookingId":"QuJLFu5WkFmAttNU","key":"vc6GBKEz0fTB8cso:26","_id":"n6VqqBNszbQ8Bfpx"}
+{"$$indexCreated":{"fieldName":"key","unique":true,"sparse":false}}
+{"$$indexCreated":{"fieldName":"key","unique":true}}

@@ -1,0 +1,8 @@
+{"fromCityId":"DBJ1ACVMYfFYo7Zh","toCityId":"QgsBZfNJInedsVsz","date":"2026-02-02","departTime":"14:30","arriveTime":"16:00","price":900,"busName":"AC Seater","seatCount":32,"_id":"EsPmrmv5NM48JqJR"}
+{"fromCityId":"oZRuqZ5PvnpsNlQb","toCityId":"qwdfLeYEOj563JNk","date":"2026-02-01","departTime":"06:30","arriveTime":"09:30","price":1500,"busName":"SuperLine AC","seatCount":40,"_id":"FN46XiYGIJOxH3d3"}
+{"fromCityId":"oZRuqZ5PvnpsNlQb","toCityId":"pDUxkb6FOaBK9jRu","date":"2026-02-01","departTime":"21:00","arriveTime":"05:30","price":4200,"busName":"Sleeper Night","seatCount":30,"_id":"HCRBSh9TBpQBYcoe"}
+{"fromCityId":"qwdfLeYEOj563JNk","toCityId":"oZRuqZ5PvnpsNlQb","date":"2026-02-01","departTime":"17:15","arriveTime":"20:15","price":1500,"busName":"SuperLine AC","seatCount":40,"_id":"d1Z4SYXMQDfcKUBn"}
+{"fromCityId":"oZRuqZ5PvnpsNlQb","toCityId":"yiTLALTYXIyl8JeH","date":"2026-02-01","departTime":"08:00","arriveTime":"10:30","price":1200,"busName":"Express AC","seatCount":44,"_id":"q9AdLkW0PMWzIiQG"}
+{"fromCityId":"yiTLALTYXIyl8JeH","toCityId":"6FTz8ekIBbehtTL0","date":"2026-02-02","departTime":"09:00","arriveTime":"10:00","price":500,"busName":"Local Express","seatCount":36,"_id":"ugZVRR8xIIOv6Eo3"}
+{"fromCityId":"qwdfLeYEOj563JNk","toCityId":"oZRuqZ5PvnpsNlQb","date":"2026-02-09","departTime":"12:00","arriveTime":"17:00","price":500,"busName":"LLC ","seatCount":45,"_id":"vc6GBKEz0fTB8cso"}
+{"fromCityId":"oZRuqZ5PvnpsNlQb","toCityId":"35MQdir9u0PlyoKa","date":"2026-02-02","departTime":"07:00","arriveTime":"12:00","price":2500,"busName":"Comfort Plus","seatCount":40,"_id":"wRARV8DiVlQlPK7Z"}

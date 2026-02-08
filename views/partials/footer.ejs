@@ -1,0 +1,106 @@
+  </main>
+
+  <footer class="site-footer mt-5">
+    <div class="container py-5">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <i class="bi bi-bus-front-fill"></i>
+            <span class="fw-bold">BusBooking</span>
+          </div>
+          <div class="text-muted small mb-3">Book intercity buses across Sri Lanka with instant PNR and secure checkout.</div>
+          <div class="d-flex gap-2">
+            <a class="btn btn-sm btn-outline-secondary" href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a class="btn btn-sm btn-outline-secondary" href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a class="btn btn-sm btn-outline-secondary" href="#" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+            <a class="btn btn-sm btn-outline-secondary" href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <div class="fw-semibold mb-2">Company</div>
+          <ul class="list-unstyled small m-0">
+            <li class="mb-2"><a class="text-decoration-none" href="/">Home</a></li>
+            <li class="mb-2"><a class="text-decoration-none" href="#search">Search</a></li>
+            <li class="mb-2"><a class="text-decoration-none" href="/admin">Admin</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="fw-semibold mb-2">Support</div>
+          <ul class="list-unstyled small m-0">
+            <li class="mb-2"><a class="text-decoration-none" href="#">FAQs</a></li>
+            <li class="mb-2"><a class="text-decoration-none" href="#">Terms & Conditions</a></li>
+            <li class="mb-2"><a class="text-decoration-none" href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <div class="fw-semibold mb-2">Contact</div>
+          <div class="small text-muted">
+            <div class="mb-2"><i class="bi bi-telephone me-2"></i>+94 11 234 5678</div>
+            <div class="mb-2"><i class="bi bi-envelope me-2"></i>support@busbooking.lk</div>
+            <div class="mb-2"><i class="bi bi-geo-alt me-2"></i>Colombo, Sri Lanka</div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="my-4" />
+
+      <div class="d-flex flex-column flex-md-row gap-2 justify-content-between align-items-md-center small text-muted">
+        <div>© <%= new Date().getFullYear() %> BusBooking. All rights reserved.</div>
+        <div class="d-flex align-items-center gap-3">
+          <span class="d-inline-flex align-items-center gap-2"><i class="bi bi-shield-lock"></i>Secure</span>
+          <span class="d-inline-flex align-items-center gap-2"><i class="bi bi-lightning-charge"></i>Instant PNR</span>
+          <span class="d-inline-flex align-items-center gap-2"><i class="bi bi-credit-card"></i>Easy checkout</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ once: true, duration: 650, easing: 'ease-out-quart', offset: 80 });
+  </script>
+  <script>
+    (function () {
+      const KEY = 'bb:theme';
+      const root = document.documentElement;
+
+      function preferredTheme() {
+        try {
+          const saved = localStorage.getItem(KEY);
+          if (saved === 'light' || saved === 'dark') return saved;
+        } catch (_) {}
+        return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+
+      function applyTheme(theme) {
+        if (theme === 'dark') root.setAttribute('data-theme', 'dark');
+        else root.removeAttribute('data-theme');
+        const icon = document.querySelector('#themeToggle i');
+        if (icon) {
+          icon.className = theme === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars';
+        }
+      }
+
+      function setTheme(theme) {
+        applyTheme(theme);
+        try { localStorage.setItem(KEY, theme); } catch (_) {}
+      }
+
+      // initial
+      applyTheme(preferredTheme());
+
+      // toggle
+      document.addEventListener('click', function (e) {
+        const btn = e.target && (e.target.closest ? e.target.closest('#themeToggle') : null);
+        if (!btn) return;
+        const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        setTheme(current === 'dark' ? 'light' : 'dark');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<%- include('../partials/header') %>
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+  <div>
+    <h2 class="mb-1">Special Booking Requests</h2>
+    <div class="text-muted">Wedding / functions / events private bus requests.</div>
+  </div>
+  <a class="btn btn-outline-secondary" href="/admin"><i class="bi bi-arrow-left me-2"></i>Back to Dashboard</a>
+</div>
+
+<div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-3">
+  <ul class="nav nav-pills flex-wrap">
+    <li class="nav-item">
+      <a class="nav-link <%= activeStatus === 'ALL' ? 'active' : '' %>" href="/admin/special-bookings?status=ALL"><i class="bi bi-inboxes me-1"></i>All <span class="badge text-bg-light ms-1"><%= counts?.ALL ?? 0 %></span></a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link <%= activeStatus === 'NEW' ? 'active' : '' %>" href="/admin/special-bookings?status=NEW"><i class="bi bi-stars me-1"></i>New <span class="badge text-bg-light ms-1"><%= counts?.NEW ?? 0 %></span></a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link <%= activeStatus === 'CONTACTED' ? 'active' : '' %>" href="/admin/special-bookings?status=CONTACTED"><i class="bi bi-telephone me-1"></i>Contacted <span class="badge text-bg-light ms-1"><%= counts?.CONTACTED ?? 0 %></span></a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link <%= activeStatus === 'CONFIRMED' ? 'active' : '' %>" href="/admin/special-bookings?status=CONFIRMED"><i class="bi bi-check2-circle me-1"></i>Confirmed <span class="badge text-bg-light ms-1"><%= counts?.CONFIRMED ?? 0 %></span></a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link <%= activeStatus === 'CLOSED' ? 'active' : '' %>" href="/admin/special-bookings?status=CLOSED"><i class="bi bi-archive me-1"></i>Closed <span class="badge text-bg-light ms-1"><%= counts?.CLOSED ?? 0 %></span></a>
+    </li>
+  </ul>
+
+  <form method="get" action="/admin/special-bookings" class="d-flex gap-2">
+    <input type="hidden" name="status" value="<%= activeStatus || 'ALL' %>">
+    <div class="input-group">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input class="form-control" name="q" value="<%= q || '' %>" placeholder="Search name / phone / route" />
+    </div>
+    <button class="btn btn-outline-primary" type="submit">Search</button>
+    <a class="btn btn-outline-secondary" href="/admin/special-bookings?status=<%= activeStatus || 'ALL' %>">Clear</a>
+  </form>
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-striped mb-0 align-middle">
+      <thead>
+        <tr>
+          <th>Created</th>
+          <th>Event</th>
+          <th>Route</th>
+          <th>Passengers</th>
+          <th>Contact</th>
+          <th>Status</th>
+          <th style="width: 220px;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (!requests || requests.length === 0) { %>
+          <tr>
+            <td colspan="7" class="text-center text-muted py-4">No requests yet.</td>
+          </tr>
+        <% } else { %>
+          <% requests.forEach(r => { %>
+            <tr>
+              <td class="small text-muted"><%= new Date(r.createdAt).toLocaleString() %></td>
+              <td>
+                <div class="fw-semibold"><%= r.eventType %></div>
+                <div class="small text-muted"><%= r.eventDate %> • <%= r.pickupTime %> • <%= r.busType %></div>
+                <div class="small text-muted">
+                  <span class="me-2"><i class="bi bi-bus-front me-1"></i><%= r.busCount || 1 %> bus</span>
+                  <% if ((r.roundTrip || 'NO') === 'YES') { %>
+                    <span class="badge text-bg-info">ROUND TRIP</span>
+                  <% } else { %>
+                    <span class="badge text-bg-light">ONE WAY</span>
+                  <% } %>
+                </div>
+              </td>
+              <td>
+                <div><%= r.pickupLocation %> → <%= r.dropLocation %></div>
+                <% if (r.notes) { %>
+                  <div class="small text-muted text-truncate" style="max-width: 360px;"><%= r.notes %></div>
+                <% } %>
+              </td>
+              <td><%= r.passengerCount %></td>
+              <td>
+                <div class="fw-semibold"><%= r.name %></div>
+                <div class="small text-muted"><%= r.phone %></div>
+                <% if (r.email) { %>
+                  <div class="small text-muted"><%= r.email %></div>
+                <% } %>
+              </td>
+              <td>
+                <% if (r.status === 'NEW') { %>
+                  <span class="badge text-bg-primary">NEW</span>
+                <% } else if (r.status === 'CONTACTED') { %>
+                  <span class="badge text-bg-warning">CONTACTED</span>
+                <% } else if (r.status === 'CONFIRMED') { %>
+                  <span class="badge text-bg-success">CONFIRMED</span>
+                <% } else { %>
+                  <span class="badge text-bg-secondary"><%= r.status %></span>
+                <% } %>
+              </td>
+              <td>
+                <form action="/admin/special-bookings/<%= r._id %>/status" method="post" class="d-flex gap-2">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <select class="form-select form-select-sm" name="status" required>
+                    <option value="NEW" <%= r.status === 'NEW' ? 'selected' : '' %>>NEW</option>
+                    <option value="CONTACTED" <%= r.status === 'CONTACTED' ? 'selected' : '' %>>CONTACTED</option>
+                    <option value="CONFIRMED" <%= r.status === 'CONFIRMED' ? 'selected' : '' %>>CONFIRMED</option>
+                    <option value="CLOSED" <%= r.status === 'CLOSED' ? 'selected' : '' %>>CLOSED</option>
+                  </select>
+                  <button class="btn btn-sm btn-outline-primary" type="submit">Update</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

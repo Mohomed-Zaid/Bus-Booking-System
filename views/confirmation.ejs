@@ -1,0 +1,9 @@
+<%- include('partials/header') %>
+<div class="text-center py-5">
+  <h2 class="mb-3">Booking Confirmed</h2>
+  <p>Your PNR is <span class="badge text-bg-success fs-5"><%= booking.pnr %></span></p>
+  <p class="text-muted">We have sent your ticket details to <strong><%= booking.email %></strong> (simulated).</p>
+  <a class="btn btn-primary mt-3" href="/booking/<%= booking.pnr %>">View Ticket</a>
+  <a class="btn btn-outline-secondary mt-3 ms-2" href="/">Book Another</a>
+</div>
+<%- include('partials/footer') %>

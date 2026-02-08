@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+<h2 class="mb-3">Checkout</h2>
+<div class="row">
+  <div class="col-lg-7">
+    <% if (unavailable && unavailable.length) { %>
+      <div class="alert alert-warning">Some seats are no longer available: <%= unavailable.join(', ') %>. Please <a href="/trip/<%= trip._id %>/seats">reselect seats</a>.</div>
+    <% } else { %>
+      <div class="trust-strip rounded-4 p-3 mb-3">
+        <div class="d-flex flex-wrap gap-3 small">
+          <div class="d-inline-flex align-items-center gap-2"><i class="bi bi-shield-lock"></i><span>Secure booking</span></div>
+          <div class="d-inline-flex align-items-center gap-2"><i class="bi bi-receipt"></i><span>Instant PNR</span></div>
+          <div class="d-inline-flex align-items-center gap-2"><i class="bi bi-currency-exchange"></i><span>No hidden fees</span></div>
+          <div class="d-inline-flex align-items-center gap-2"><i class="bi bi-headset"></i><span>Support available</span></div>
+        </div>
+      </div>
+      <form action="/book" method="post" class="needs-validation" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="tripId" value="<%= trip._id %>">
+        <input type="hidden" name="seats" value="<%= seats.join(',') %>">
+        <div class="mb-3">
+          <label class="form-label">Full Name</label>
+          <input type="text" name="name" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Phone</label>
+          <input type="tel" name="phone" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" class="form-control" required>
+        </div>
+        <button class="btn btn-success">Pay & Book</button>
+      </form>
+    <% } %>
+  </div>
+  <div class="col-lg-5">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Trip Summary</h5>
+        <div class="mb-1"><strong><%= trip.busName %></strong></div>
+        <div class="text-muted small mb-2"><%= formatDate(trip.date) %> • <%= formatTime(trip.departTime) %> → <%= formatTime(trip.arriveTime) %></div>
+        <div>Seat(s): <%= seats.join(', ') %></div>
+        <div>Fare per seat: <%= formatCurrency(trip.price) %></div>
+        <hr>
+        <div class="d-flex justify-content-between"><span>Total</span> <strong><%= formatCurrency(total) %></strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

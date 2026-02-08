@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+<h2 class="mb-4">Admin Dashboard</h2>
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <div class="fs-4 fw-bold"><%= tripCount %></div>
+        <div class="text-muted">Trips</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <div class="fs-4 fw-bold"><%= bookingCount %></div>
+        <div class="text-muted">Bookings</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mt-4">
+  <a href="/admin/trips" class="btn btn-primary">Manage Trips</a>
+  <a href="/admin/bookings" class="btn btn-outline-secondary ms-2">View Bookings</a>
+  <a href="/admin/special-bookings" class="btn btn-outline-secondary ms-2">Special Booking Requests</a>
+  <form action="/admin/reset-lk" method="post" class="d-inline ms-2" onsubmit="return confirm('This will erase all data and seed Sri Lanka routes. Continue?')">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn btn-warning">Reset & Seed Sri Lanka</button>
+  </form>
+</div>
+<%- include('../partials/footer') %>

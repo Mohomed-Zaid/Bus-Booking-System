@@ -1,0 +1,153 @@
+<%- include('partials/header') %>
+
+<section class="special-hero mb-4">
+  <div class="special-hero-bg"></div>
+  <div class="special-hero-overlay"></div>
+  <div class="special-hero-content">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2">
+      <div>
+        <div class="text-white-50 small mb-2"><i class="bi bi-calendar-heart me-2"></i>Weddings • Functions • Events</div>
+        <h1 class="h2 text-white mb-1">Special Booking</h1>
+        <div class="text-white-50">Request a private bus for group travel anywhere in Sri Lanka.</div>
+      </div>
+      <div class="text-white-50 small">We’ll contact you within 24 hours.</div>
+    </div>
+  </div>
+</section>
+
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <form action="/special-booking" method="post" class="row g-3">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+          <div class="col-md-4">
+            <label class="form-label">Event Type</label>
+            <select class="form-select" name="eventType" required>
+              <option value="" disabled selected>Select</option>
+              <option>Wedding</option>
+              <option>Function</option>
+              <option>Tour</option>
+              <option>School Trip</option>
+              <option>Corporate Event</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Date</label>
+            <input class="form-control" type="date" name="eventDate" required>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Pickup Time</label>
+            <input class="form-control" type="time" name="pickupTime" required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Pickup Location</label>
+            <input class="form-control" type="text" name="pickupLocation" placeholder="e.g., Colombo Fort" required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Drop Location</label>
+            <input class="form-control" type="text" name="dropLocation" placeholder="e.g., Kandy" required>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Passengers</label>
+            <input class="form-control" type="number" min="1" step="1" name="passengerCount" required>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Number of Buses</label>
+            <input class="form-control" type="number" min="1" step="1" name="busCount" value="1" required>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Trip Type</label>
+            <select id="roundTrip" class="form-select" name="roundTrip" required>
+              <option value="NO" selected>One-way</option>
+              <option value="YES">Round trip (Return)</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Bus Type</label>
+            <select class="form-select" name="busType" required>
+              <option value="" disabled selected>Select</option>
+              <option>AC</option>
+              <option>Non-AC</option>
+              <option>Luxury</option>
+              <option>Sleeper</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Budget (LKR)</label>
+            <input class="form-control" type="number" min="0" step="1" name="budgetLkr" placeholder="Optional">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Return Time</label>
+            <input id="returnTime" class="form-control" type="time" name="returnTime" disabled>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Stops / Route Plan</label>
+            <textarea class="form-control" name="stops" rows="2" placeholder="Optional: stops, pickup points, return route..."></textarea>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Additional Notes</label>
+            <textarea class="form-control" name="notes" rows="3" placeholder="AC preference, luggage needs, special instructions..."></textarea>
+          </div>
+
+          <hr class="my-2" />
+
+          <div class="col-md-4">
+            <label class="form-label">Your Name</label>
+            <input class="form-control" type="text" name="name" required>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Phone</label>
+            <input class="form-control" type="tel" name="phone" placeholder="+94..." required>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Email</label>
+            <input class="form-control" type="email" name="email" placeholder="Optional">
+          </div>
+
+          <div class="col-12 d-grid d-md-flex justify-content-md-end">
+            <button class="btn btn-primary btn-lg" type="submit"><i class="bi bi-send me-2"></i>Submit Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="text-muted small mt-3">
+      By submitting, you agree to be contacted regarding this request.
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const roundTrip = document.getElementById('roundTrip');
+    const returnTime = document.getElementById('returnTime');
+    if (!roundTrip || !returnTime) return;
+    function sync() {
+      const isRound = roundTrip.value === 'YES';
+      returnTime.disabled = !isRound;
+      returnTime.required = isRound;
+      if (!isRound) returnTime.value = '';
+    }
+    roundTrip.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+
+<%- include('partials/footer') %>

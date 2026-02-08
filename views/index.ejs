@@ -1,0 +1,225 @@
+<%- include('partials/header') %>
+<% const today = new Date().toISOString().slice(0,10); %>
+
+<section class="hero-card mb-5" data-aos="fade-up">
+  <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1569264287480-5d0d741a0a7f?auto=format&fit=crop&w=1600&q=60');"></div>
+  <div class="row align-items-center">
+    <div class="col-lg-7 text-white py-4 py-lg-5">
+      <h1 class="display-5 fw-bold mb-3">Explore <span class="gradient-text">Sri Lanka</span> by Bus</h1>
+      <p class="lead mb-4">Fast, affordable and reliable intercity buses across Colombo, Kandy, Galle, Jaffna and more.</p>
+      <div class="d-flex gap-3 flex-wrap text-white-50 small">
+        <div><i class="bi bi-shield-check me-1"></i>Secure bookings</div>
+        <div><i class="bi bi-ticket-perforated me-1"></i>Instant PNR</div>
+        <div><i class="bi bi-wifi me-1"></i>Modern AC coaches</div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div id="search" class="search-panel glass p-3 p-md-4 rounded-4 shadow">
+        <form action="/search" method="get" class="row g-3">
+          <div class="col-12">
+            <label class="form-label small text-muted">From</label>
+            <select id="fromCity" name="from" class="form-select form-select-lg" required>
+              <option value="" disabled selected>Select city</option>
+              <% cities.forEach(c => { %>
+                <option value="<%= c._id %>"><%= c.name %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="col-12 d-flex justify-content-center">
+            <button id="swapCities" type="button" class="btn btn-sm btn-outline-light" aria-label="Swap from and to">
+              <i class="bi bi-arrow-down-up"></i>
+            </button>
+          </div>
+          <div class="col-12">
+            <label class="form-label small text-muted">To</label>
+            <select id="toCity" name="to" class="form-select form-select-lg" required>
+              <option value="" disabled selected>Select city</option>
+              <% cities.forEach(c => { %>
+                <option value="<%= c._id %>"><%= c.name %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label small text-muted">Date</label>
+            <input id="travelDate" type="date" name="date" class="form-control form-control-lg" required min="<%= today %>" value="<%= today %>">
+          </div>
+          <div class="col-12 d-grid">
+            <button class="btn btn-primary btn-lg"><i class="bi bi-search me-2"></i>Search Buses</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mb-5" data-aos="fade-up" data-aos-delay="50">
+  <h2 class="h4 fw-semibold mb-3">Popular routes</h2>
+  <% const idByName = (n) => (cities.find(c => c.name === n) || {})._id; %>
+  <% const routes = [ ['Colombo','Kandy'], ['Colombo','Galle'], ['Colombo','Jaffna'], ['Negombo','Kurunegala'] ]; %>
+  <div class="d-flex flex-wrap gap-2">
+    <% routes.forEach(r => { const f = idByName(r[0]); const t = idByName(r[1]); if (f && t) { %>
+      <a class="btn btn-outline-secondary btn-sm" href="/search?from=<%= f %>&to=<%= t %>&date=<%= today %>"><i class="bi bi-geo-alt me-1"></i><%= r[0] %> → <%= r[1] %></a>
+    <% } }) %>
+  </div>
+</section>
+
+<section class="row g-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+  <div class="col-md-4">
+    <div class="info-tile p-4 rounded-4 h-100">
+      <div class="icon mb-2"><i class="bi bi-bus-front"></i></div>
+      <div class="fw-semibold mb-1">Nationwide Coverage</div>
+      <div class="text-muted small">Find daily services connecting major Sri Lankan cities.</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="info-tile p-4 rounded-4 h-100">
+      <div class="icon mb-2"><i class="bi bi-cash-coin"></i></div>
+      <div class="fw-semibold mb-1">Best Value</div>
+      <div class="text-muted small">Transparent fares in LKR. No hidden charges.</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="info-tile p-4 rounded-4 h-100">
+      <div class="icon mb-2"><i class="bi bi-clock-history"></i></div>
+      <div class="fw-semibold mb-1">Quick Booking</div>
+      <div class="text-muted small">Reserve seats in seconds and get an instant PNR.</div>
+    </div>
+  </div>
+</section>
+<div class="section-divider" aria-hidden="true">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+    <path fill="#ffffff" d="M0,64L80,58.7C160,53,320,43,480,42.7C640,43,800,53,960,64C1120,75,1280,85,1360,90.7L1440,96L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z"></path>
+  </svg>
+</div>
+
+<section class="stats-row mb-5" data-aos="fade-up" data-aos-delay="150">
+  <div class="row g-3">
+    <div class="col-6 col-md-4">
+      <div class="stat p-4 rounded-4 text-center">
+        <div class="fs-3 fw-bold">200+</div>
+        <div class="text-muted small">Daily services</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4">
+      <div class="stat p-4 rounded-4 text-center">
+        <div class="fs-3 fw-bold">40+</div>
+        <div class="text-muted small">Cities covered</div>
+      </div>
+    </div>
+    <div class="col-12 col-md-4">
+      <div class="stat p-4 rounded-4 text-center">
+        <div class="fs-3 fw-bold">100K+</div>
+        <div class="text-muted small">Happy travelers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="logos-strip mb-5" data-aos="fade-up" data-aos-delay="200">
+  <div class="d-flex flex-wrap align-items-center gap-4 justify-content-center">
+    <img src="https://dummyimage.com/120x36/adb5bd/ffffff.png&text=SuperLine" alt="SuperLine" height="36" class="logo-item"/>
+    <img src="https://dummyimage.com/120x36/adb5bd/ffffff.png&text=Intercity" alt="Intercity" height="36" class="logo-item"/>
+    <img src="https://dummyimage.com/120x36/adb5bd/ffffff.png&text=CTB" alt="CTB" height="36" class="logo-item"/>
+    <img src="https://dummyimage.com/120x36/adb5bd/ffffff.png&text=Express" alt="Express" height="36" class="logo-item"/>
+  </div>
+</section>
+
+<section class="testimonials mb-5" data-aos="fade-up" data-aos-delay="250">
+  <h2 class="h4 fw-semibold mb-3">What travelers say</h2>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="testimonial-card p-4 rounded-4 h-100">
+        <div class="mb-2 text-warning">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+        </div>
+        <div class="mb-2">“Smooth booking and comfy ride from Colombo to Kandy. Will use again!”</div>
+        <div class="small text-muted">– Nadeesha, Colombo</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="testimonial-card p-4 rounded-4 h-100">
+        <div class="mb-2 text-warning">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <div class="mb-2">“Great prices and instant PNR. Found seats at the last minute!”</div>
+        <div class="small text-muted">– Ruwan, Galle</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="testimonial-card p-4 rounded-4 h-100">
+        <div class="mb-2 text-warning">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+        </div>
+        <div class="mb-2">“Simple interface and quick checkout. Highly recommend.”</div>
+        <div class="small text-muted">– Tharindu, Jaffna</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner mb-4 p-4 p-md-5 rounded-4" data-aos="zoom-in" data-aos-delay="300">
+  <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+    <div>
+      <div class="h4 fw-semibold mb-1">Plan your next trip today</div>
+      <div class="text-white-50">Discover reliable intercity buses across Sri Lanka.</div>
+    </div>
+    <a href="#search" class="btn btn-light btn-lg"><i class="bi bi-search me-2"></i>Find routes</a>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const fromEl = document.getElementById('fromCity');
+    const toEl = document.getElementById('toCity');
+    const dateEl = document.getElementById('travelDate');
+    const swapBtn = document.getElementById('swapCities');
+    const form = (fromEl && fromEl.form) ? fromEl.form : null;
+    const KEY = 'bb:lastSearch';
+
+    if (!fromEl || !toEl || !dateEl) return;
+
+    // Restore last selections
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const v = JSON.parse(raw);
+        if (v && v.from) fromEl.value = v.from;
+        if (v && v.to) toEl.value = v.to;
+        if (v && v.date) dateEl.value = v.date;
+      }
+    } catch (_) {}
+
+    // Swap handler
+    if (swapBtn) {
+      swapBtn.addEventListener('click', function () {
+        const tmp = fromEl.value;
+        fromEl.value = toEl.value;
+        toEl.value = tmp;
+      });
+    }
+
+    // Prevent same city
+    function ensureDifferent() {
+      if (fromEl.value && toEl.value && fromEl.value === toEl.value) {
+        toEl.value = '';
+      }
+    }
+    fromEl.addEventListener('change', ensureDifferent);
+    toEl.addEventListener('change', ensureDifferent);
+
+    // Persist on submit
+    if (form) {
+      form.addEventListener('submit', function () {
+        try {
+          localStorage.setItem(KEY, JSON.stringify({
+            from: fromEl.value,
+            to: toEl.value,
+            date: dateEl.value
+          }));
+        } catch (_) {}
+      });
+    }
+  })();
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+
+<div class="text-center py-5">
+  <div class="display-6 fw-bold mb-2">Request Received</div>
+  <div class="text-muted mb-3">Your special booking request has been submitted. Our team will contact you soon.</div>
+
+  <div class="card mx-auto" style="max-width: 520px;">
+    <div class="card-body">
+      <div class="d-flex justify-content-between">
+        <div class="text-muted">Request ID</div>
+        <div class="fw-semibold"><%= request._id %></div>
+      </div>
+      <div class="d-flex justify-content-between mt-2">
+        <div class="text-muted">Status</div>
+        <div><span class="badge text-bg-primary"><%= request.status %></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <a class="btn btn-primary" href="/">Back to Home</a>
+    <a class="btn btn-outline-secondary ms-2" href="/special-booking">Submit Another Request</a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

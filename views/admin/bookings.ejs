@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+<h2 class="mb-4">All Bookings</h2>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-striped mb-0">
+      <thead>
+        <tr>
+          <th>PNR</th>
+          <th>Passenger</th>
+          <th>Trip</th>
+          <th>Seats</th>
+          <th>Total</th>
+          <th>Booked At</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% bookings.forEach(b => { const t = tripMap.get(b.tripId); %>
+          <tr>
+            <td><span class="badge text-bg-secondary"><%= b.pnr %></span></td>
+            <td><%= b.name %><br><small class="text-muted"><%= b.phone %></small></td>
+            <td><%= t?.busName %><br><small class="text-muted"><%= t?.date %> • <%= t?.departTime %> → <%= t?.arriveTime %></small></td>
+            <td><%= b.seats.join(', ') %></td>
+            <td><%= formatCurrency(b.totalAmount) %></td>
+            <td><%= new Date(b.bookedAt).toLocaleString() %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+<h2 class="mb-3"><%= trip.busName %> • <%= formatDate(trip.date) %> • <%= formatTime(trip.departTime) %> → <%= formatTime(trip.arriveTime) %></h2>
+<p class="text-muted">Select your seats below.</p>
+
+<div class="trust-strip rounded-4 p-3 mb-3">
+  <div class="d-flex flex-wrap gap-3 small">
+    <div class="d-inline-flex align-items-center gap-2"><i class="bi bi-shield-lock"></i><span>Secure booking</span></div>
+    <div class="d-inline-flex align-items-center gap-2"><i class="bi bi-people"></i><span>Seat availability updates live</span></div>
+    <div class="d-inline-flex align-items-center gap-2"><i class="bi bi-receipt"></i><span>Instant PNR after booking</span></div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-8">
+    <div class="seat-map border rounded p-3 mb-3">
+      <div class="d-flex justify-content-between mb-2">
+        <span class="badge text-bg-secondary">Front</span>
+        <span class="badge text-bg-secondary">Door</span>
+      </div>
+      <div class="seats-grid">
+        <% seats.forEach((s, idx) => { %>
+          <label class="seat <%= s.occupied ? 'occupied' : '' %>">
+            <input type="checkbox" class="seat-input" value="<%= s.number %>" <%= s.occupied ? 'disabled' : '' %> />
+            <span><%= s.number %></span>
+          </label>
+          <% if ((idx + 1) % 4 === 2) { %>
+            <div class="aisle"></div>
+          <% } %>
+        <% }) %>
+      </div>
+      <div class="mt-3 small text-muted">Legend: <span class="legend available">Available</span> <span class="legend selected">Selected</span> <span class="legend occupied">Booked</span></div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Your Selection</h5>
+        <p class="mb-1">Seat(s): <span id="sel-seats">None</span></p>
+        <p>Total: <strong id="sel-total"><%= formatCurrency(0) %></strong></p>
+        <form id="seatForm" action="/checkout" method="get" data-price="<%= Number(trip.price || 0) %>">
+          <input type="hidden" name="tripId" value="<%= trip._id %>" />
+          <input type="hidden" name="seats" id="seatsInput" />
+          <button class="btn btn-primary w-100" disabled id="continueBtn">Continue</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  const price = Number((document.getElementById('seatForm') || {}).dataset?.price || 0);
+  const inputs = Array.from(document.querySelectorAll('.seat-input'));
+  const seatsInput = document.getElementById('seatsInput');
+  const selSeats = document.getElementById('sel-seats');
+  const selTotal = document.getElementById('sel-total');
+  const btn = document.getElementById('continueBtn');
+  function update() {
+    const sel = inputs.filter(i => i.checked).map(i => parseInt(i.value, 10));
+    selSeats.textContent = sel.length ? sel.join(', ') : 'None';
+    seatsInput.value = sel.join(',');
+    selTotal.textContent = new Intl.NumberFormat('en-LK', { style: 'currency', currency: 'LKR' }).format(sel.length * price);
+    btn.disabled = sel.length === 0;
+  }
+  inputs.forEach(i => i.addEventListener('change', update));
+  update();
+</script>
+<%- include('partials/footer') %>
